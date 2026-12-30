@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="DailyPure — Fresh buffalo milk straight from our family buffaloes to homes in 523230, morning and evening, at ₹80 per litre." />
+  <title>DailyPure — Family Buffalo Milk · 523230 (₹80/L)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Minimal Sticky Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="DailyPure Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+            <path d="M12 4h8v3.5l2.8 4.4A6 6 0 0 1 23.7 15v10a4 4 0 0 1-4 4h-7.4a4 4 0 0 1-4-4V15a6 6 0 0 1 .9-3.1L12 7.5V4Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M11 4h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M8.5 19c2.2-1.4 4.8-1.4 7.5 0s5.3 1.4 7.5 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-wordmark">
+          <strong>DailyPure</strong>
+          <small>Buffalo Milk &middot; 523230</small>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="#order">Order Milk</a>
+        <a href="#family">Our Family</a>
+        <a href="#delivery">Pincode 523230</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="ordersOpenBtn" aria-label="Order history" title="Past Orders">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/>
+            <rect x="9" y="3" width="6" height="4" rx="1"/>
+            <path d="M9 12h6M9 16h4"/>
+          </svg>
+          <span class="badge-dot hidden" id="ordersBadge">0</span>
+        </button>
+
+        <button type="button" class="cart-trigger" id="cartOpenBtn" aria-label="Open milk bag">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+          <span class="cart-label">Bag</span>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+
+        <button type="button" class="menu-toggle" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileNavDrawer">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Nav Drawer -->
+  <div class="drawer-backdrop hidden" id="mobileNavBackdrop"></div>
+  <aside class="mobile-nav-drawer" id="mobileNavDrawer" aria-label="Mobile navigation" aria-hidden="true">
+    <div class="mobile-nav-header">
+      <span class="brand-wordmark"><strong>DailyPure</strong><small>Only 523230</small></span>
+      <button type="button" class="close-btn" id="mobileNavClose" aria-label="Close menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <nav class="mobile-nav-links">
+      <a href="#order">Order Milk <span class="pill-mini">₹80 / L</span></a>
+      <a href="#family">Our Family</a>
+      <a href="#delivery">Check Pincode <span class="pill-mini">523230</span></a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="mobile-nav-footer">
+      <p class="muted-note">Fresh buffalo milk delivered <strong>morning (5:30–7:30 AM)</strong> &amp; <strong>evening (5:30–7:30 PM)</strong> exclusively in <strong>523230</strong>.</p>
+      <a href="#order" class="btn btn-primary btn-block">Order Fresh Milk</a>
+    </div>
+  </aside>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow-pill">
+            <span class="dot-live" aria-hidden="true"></span>
+            <span>Direct from our buffaloes &middot; Only in <strong>523230</strong></span>
+          </div>
+          <h1>Fresh buffalo milk,<br /><em>morning &amp; evening.</em></h1>
+          <p class="hero-sub">
+            No factories. No middlemen. My <strong>Aunty, Uncle &amp; Brother</strong> care for our buffaloes and bring fresh, thick, creamy milk straight to homes in <strong>523230</strong> twice a day—always at a flat <strong>₹80 per litre</strong>.
+          </p>
+          <div class="hero-actions">
+            <a href="#order" class="btn btn-primary btn-lg">
+              Pour Your Bottle
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+            </a>
+            <a href="#family" class="btn btn-ghost btn-lg">Meet the family &rarr;</a>
+          </div>
+          <div class="hero-micro-stats">
+            <span><strong>₹80</strong> / litre flat</span>
+            <span class="sep" aria-hidden="true">&middot;</span>
+            <span><strong>2&times;</strong> daily (AM &amp; PM)</span>
+            <span class="sep" aria-hidden="true">&middot;</span>
+            <span><strong>523230</strong> exclusive</span>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <div class="hero-image-frame">
+            <img src="assets/hero-milk.jpg" alt="Fresh thick buffalo milk in clear glass bottles beside a poured glass in morning sunlight" width="800" height="600" fetchpriority="high" />
+          </div>
+          <div class="hero-drop-pill">
+            <span class="drop-dot" aria-hidden="true"></span>
+            <span id="heroCutoffText">Next drop: <strong>Today Evening, 5:30 PM</strong></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Animated Marquee Ribbon -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Fresh Buffalo Milk</span><i>&#10022;</i>
+        <span>₹80 per litre</span><i>&#10022;</i>
+        <span>Morning 5:30 AM &amp; Evening 5:30 PM</span><i>&#10022;</i>
+        <span>Aunty &middot; Uncle &middot; Brother</span><i>&#10022;</i>
+        <span>250 ml &middot; 500 ml &middot; 750 ml &middot; 1 L</span><i>&#10022;</i>
+        <span>Only Pincode 523230</span><i>&#10022;</i>
+        <span>Fresh Buffalo Milk</span><i>&#10022;</i>
+        <span>₹80 per litre</span><i>&#10022;</i>
+        <span>Morning 5:30 AM &amp; Evening 5:30 PM</span><i>&#10022;</i>
+        <span>Aunty &middot; Uncle &middot; Brother</span><i>&#10022;</i>
+        <span>250 ml &middot; 500 ml &middot; 750 ml &middot; 1 L</span><i>&#10022;</i>
+        <span>Only Pincode 523230</span><i>&#10022;</i>
+      </div>
+    </div>
+
+    <!-- Creative Centerpiece: Interactive Buffalo Milk Bottle Studio -->
+    <section class="section pour-section" id="order">
+      <div class="container">
+        <div class="section-head centered">
+          <span class="eyebrow">Simple Choice &middot; Direct From Our Buffaloes</span>
+          <h2>Tap a size, pick morning or evening</h2>
+          <p class="section-sub">Thick, pure buffalo milk freshly milked twice a day—delivered straight to your home in <strong>523230</strong>.</p>
+        </div>
+
+        <div class="pour-studio">
+          <!-- Left: Live Interactive Glass Bottle Stage -->
+          <div class="bottle-stage" aria-live="polite">
+            <div class="stage-ring" aria-hidden="true"></div>
+            <div class="stage-tag" id="stageServingTag">~4 full glasses</div>
+            <div class="stage-time-badge" id="stageTimeBadge">Morning &middot; 5:30–7:30 AM</div>
+
+            <div class="bottle-visual">
+              <svg class="milk-svg" viewBox="0 0 240 340" role="img" aria-label="Interactive glass buffalo milk bottle filled to selected volume">
+                <defs>
+                  <clipPath id="bottleCavity">
+                    <path d="M90 66 C90 66 86 98 64 128 C52 144 48 164 48 188 L48 294 C48 310 60 322 76 322 L164 322 C180 322 192 310 192 294 L192 188 C192 164 188 144 176 128 C154 98 150 66 150 66 Z"/>
+                  </clipPath>
+                  <linearGradient id="milkGrad" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#f5f0e6"/>
+                    <stop offset="28%" stop-color="#ffffff"/>
+                    <stop offset="72%" stop-color="#ffffff"/>
+                    <stop offset="100%" stop-color="#ece5d8"/>
+                  </linearGradient>
+                  <linearGradient id="creamGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#ecd69f"/>
+                    <stop offset="100%" stop-color="#fbf3df"/>
+                  </linearGradient>
+                  <linearGradient id="glassShine" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="rgba(255,255,255,0.68)"/>
+                    <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+                  </linearGradient>
+                </defs>
+
+                <ellipse cx="120" cy="328" rx="76" ry="7" fill="rgba(28,35,29,0.09)"/>
+
+                <path d="M90 66 C90 66 86 98 64 128 C52 144 48 164 48 188 L48 294 C48 310 60 322 76 322 L164 322 C180 322 192 310 192 294 L192 188 C192 164 188 144 176 128 C154 98 150 66 150 66 Z" fill="rgba(255,255,255,0.55)"/>
+
+                <!-- Animated Rich Buffalo Milk Fill + Thick Malai Layer -->
+                <g clip-path="url(#bottleCavity)">
+                  <g class="milk-level-group" id="milkLevelGroup" style="transform: translateY(12px)">
+                    <rect x="40" y="96" width="160" height="240" fill="url(#milkGrad)"/>
+                    <rect x="40" y="96" width="160" height="20" fill="url(#creamGrad)" opacity="0.92"/>
+                    <path class="milk-wave" d="M20 98 Q50 90 80 98 T140 98 T200 98 T260 98 L260 112 L20 112 Z" fill="#f5ead0"/>
+                  </g>
+                </g>
+
+                <path d="M72 142 C64 156 61 174 61 194 L61 286" stroke="url(#glassShine)" stroke-width="11" stroke-linecap="round" fill="none" opacity="0.85"/>
+                <path d="M174 178 L174 276" stroke="rgba(255,255,255,0.45)" stroke-width="4" stroke-linecap="round" fill="none"/>
+
+                <path d="M88 64 C88 64 85 97 62 127 C49 144 46 164 46 188 L46 294 C46 311 59 324 76 324 L164 324 C181 324 194 311 194 294 L194 188 C194 164 191 144 178 127 C155 97 152 64 152 64" stroke="#1e2b22" stroke-width="2.6" stroke-linejoin="round" fill="none" opacity="0.82"/>
+                <rect x="85" y="54" width="70" height="12" rx="6" fill="rgba(255,255,255,0.75)" stroke="#1e2b22" stroke-width="2.2" opacity="0.86"/>
+
+                <g class="bottle-cap" id="bottleCap">
+                  <rect x="82" y="28" width="76" height="28" rx="7" fill="#214030"/>
+                  <rect x="82" y="28" width="76" height="9" rx="4" fill="#2d5540"/>
+                  <line x1="94" y1="42" x2="94" y2="52" stroke="rgba(255,255,255,0.16)" stroke-width="2" stroke-linecap="round"/>
+                  <line x1="110" y1="42" x2="110" y2="52" stroke="rgba(255,255,255,0.16)" stroke-width="2" stroke-linecap="round"/>
+                  <line x1="126" y1="42" x2="126" y2="52" stroke="rgba(255,255,255,0.16)" stroke-width="2" stroke-linecap="round"/>
+                  <line x1="142" y1="42" x2="142" y2="52" stroke="rgba(255,255,255,0.16)" stroke-width="2" stroke-linecap="round"/>
+                </g>
+
+                <g class="tick-marks" id="tickMarks">
+                  <g data-tick="1000" class="tick active"><line x1="172" y1="112" x2="202" y2="112"/><text x="208" y="116">1 L</text></g>
+                  <g data-tick="750" class="tick"><line x1="172" y1="164" x2="202" y2="164"/><text x="208" y="168">750</text></g>
+                  <g data-tick="500" class="tick"><line x1="172" y1="216" x2="202" y2="216"/><text x="208" y="220">500</text></g>
+                  <g data-tick="250" class="tick"><line x1="172" y1="268" x2="202" y2="268"/><text x="208" y="272">250</text></g>
+                </g>
+              </svg>
+            </div>
+
+            <div class="stage-caption">
+              <strong id="stageVolumeTitle">1 Litre</strong>
+              <span id="stageVolumeNote">Thick natural malai &middot; Fresh buffalo milk</span>
+            </div>
+          </div>
+
+          <!-- Right: Simple Tactile Controls -->
+          <div class="pour-controls">
+            <div class="control-block">
+              <span class="control-label">1. Select Bottle Size</span>
+              <div class="size-grid" id="sizeGrid" role="radiogroup" aria-label="Select buffalo milk bottle size">
+                <button type="button" class="size-tile" data-size-id="fresh-milk-250ml" role="radio" aria-checked="false">
+                  <strong>250 ml</strong>
+                  <span class="tile-price" data-base="20">₹20</span>
+                  <small>1 glass</small>
+                </button>
+                <button type="button" class="size-tile" data-size-id="fresh-milk-500ml" role="radio" aria-checked="false">
+                  <strong>500 ml</strong>
+                  <span class="tile-price" data-base="40">₹40</span>
+                  <small>2 glasses</small>
+                </button>
+                <button type="button" class="size-tile" data-size-id="fresh-milk-750ml" role="radio" aria-checked="false">
+                  <strong>750 ml</strong>
+                  <span class="tile-price" data-base="60">₹60</span>
+                  <small>3 glasses</small>
+                </button>
+                <button type="button" class="size-tile active" data-size-id="fresh-milk-1l" role="radio" aria-checked="true">
+                  <span class="popular-dot">Best</span>
+                  <strong>1 Litre</strong>
+                  <span class="tile-price" data-base="80">₹80</span>
+                  <small>4 glasses</small>
+                </button>
+              </div>
+            </div>
+
+            <!-- NEW: Morning / Evening / Both Selector -->
+            <div class="control-block">
+              <span class="control-label">2. Delivery Time (Fresh Twice Daily)</span>
+              <div class="shift-grid" id="shiftGrid" role="radiogroup" aria-label="Select morning or evening delivery">
+                <button type="button" class="shift-pill active" data-shift="Morning" data-mult="1" role="radio" aria-checked="true">
+                  <strong>&#9728; Morning</strong>
+                  <small>5:30 – 7:30 AM</small>
+                </button>
+                <button type="button" class="shift-pill" data-shift="Evening" data-mult="1" role="radio" aria-checked="false">
+                  <strong>&#9789; Evening</strong>
+                  <small>5:30 – 7:30 PM</small>
+                </button>
+                <button type="button" class="shift-pill" data-shift="Morning & Evening" data-mult="2" role="radio" aria-checked="false">
+                  <strong>&#10023; Both (2&times;)</strong>
+                  <small>AM &amp; PM fresh</small>
+                </button>
+              </div>
+            </div>
+
+            <div class="control-block">
+              <span class="control-label">3. How often?</span>
+              <div class="rhythm-grid" id="rhythmGrid" role="radiogroup" aria-label="Delivery rhythm">
+                <button type="button" class="rhythm-pill active" data-mode="once" data-cadence="One-time" role="radio" aria-checked="true">
+                  One-time
+                </button>
+                <button type="button" class="rhythm-pill" data-mode="sub" data-cadence="Daily" role="radio" aria-checked="false">
+                  Daily <span class="save-mini">-15%</span>
+                </button>
+                <button type="button" class="rhythm-pill" data-mode="sub" data-cadence="Weekly" role="radio" aria-checked="false">
+                  Weekly <span class="save-mini">-15%</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="control-block">
+              <div class="action-bar">
+                <div class="qty-stepper lg" aria-label="Bottle quantity per drop">
+                  <button type="button" id="pourDec" aria-label="Decrease quantity">&minus;</button>
+                  <span id="pourQtyVal">1</span>
+                  <button type="button" id="pourInc" aria-label="Increase quantity">+</button>
+                </div>
+
+                <div class="live-price">
+                  <strong id="pourTotalPrice">₹80</strong>
+                  <span id="pourPriceHint">₹80 / L &middot; Morning drop</span>
+                </div>
+              </div>
+
+              <button type="button" class="btn btn-primary btn-lg btn-block" id="pourAddBtn">
+                Add to Bag &middot; ₹80
+              </button>
+
+              <p class="pour-foot-note">
+                Only pincode <strong>523230</strong> &middot; Free delivery from <strong>₹160 (2 L)</strong> &middot; Code: <code>FRESH15</code>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Simple Quick-Add Strip -->
+        <div class="quick-strip" id="quickStrip" aria-label="Quick add any bottle size"></div>
+      </div>
+    </section>
+
+    <!-- Heartfelt Family Section: Aunty, Uncle & Brother -->
+    <section class="section story-section" id="family">
+      <div class="container">
+        <div class="story-grid">
+          <div class="story-photo-wrap">
+            <img src="assets/buffalo-farm.jpg" alt="Calm dark Indian water buffaloes grazing in a lush sunlit green meadow at morning" width="900" height="560" loading="lazy" />
+            <div class="photo-caption">
+              <strong>Our Family Buffaloes &middot; 523230</strong>
+              <span>Freshly milked morning &amp; evening</span>
+            </div>
+          </div>
+
+          <div class="story-steps-col">
+            <span class="eyebrow">Real Family &middot; Real Milk</span>
+            <h2>From our family directly to your doorstep</h2>
+            <p class="family-lead">There are no cold-storage warehouses or delivery apps here—just three people who care about every single drop delivered to your home in <strong>523230</strong>.</p>
+
+            <ol class="minimal-steps">
+              <li>
+                <span class="step-time">Aunty</span>
+                <div>
+                  <h3>Morning &amp; evening milking care</h3>
+                  <p>Feeds and cares for our buffaloes naturally and oversees clean, hygienic milking at dawn and dusk every single day.</p>
+                </div>
+              </li>
+              <li>
+                <span class="step-time">Uncle</span>
+                <div>
+                  <h3>Pure measuring &amp; quality</h3>
+                  <p>Measures fresh, thick buffalo milk directly into 250 ml, 500 ml, 750 ml, and 1 L bottles—never watered down, zero preservatives.</p>
+                </div>
+              </li>
+              <li>
+                <span class="step-time">Brother</span>
+                <div>
+                  <h3>Direct house-to-house drop</h3>
+                  <p>Personally delivers straight to customer houses across <strong>523230</strong> every morning (5:30–7:30 AM) and evening (5:30–7:30 PM).</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Exclusive Pincode 523230 Checker -->
+    <section class="section delivery-section" id="delivery">
+      <div class="container">
+        <div class="delivery-card">
+          <div class="delivery-copy">
+            <span class="eyebrow">Exclusive Local Route</span>
+            <h2>We supply only in 523230</h2>
+            <p>To keep milk truly fresh straight from the buffaloes to each house, our family delivers only inside pincode <strong>523230</strong>—morning and evening.</p>
+            <div class="quick-zips">
+              <span>Check:</span>
+              <button type="button" class="zip-chip" data-zip="523230">523230 (Our Route)</button>
+              <button type="button" class="zip-chip" data-zip="500001">Try other pincode</button>
+            </div>
+          </div>
+
+          <div class="delivery-form-area">
+            <form id="zipCheckForm" class="zip-form" novalidate>
+              <label for="zipInput" class="sr-only">6-digit pincode</label>
+              <input type="text" id="zipInput" inputmode="numeric" maxlength="6" placeholder="Enter your 6-digit pincode" autocomplete="postal-code" value="523230" />
+              <button type="submit" class="btn btn-primary">Check</button>
+            </form>
+            <div class="zip-result ok" id="zipResult" aria-live="polite">
+              <strong>Yes! We deliver directly to your house in 523230.</strong> Fresh buffalo milk arrives <strong>Morning (5:30–7:30 AM)</strong> &amp; <strong>Evening (5:30–7:30 PM)</strong> straight from our family buffaloes.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Local Customer Reviews -->
+    <section class="section reviews-section">
+      <div class="container">
+        <div class="reviews-grid">
+          <article class="review-card">
+            <span class="stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            <blockquote>"The thick malai layer on this buffalo milk is unbeatable. Having fresh evening milk too makes tea and curd so rich at home."</blockquote>
+            <footer><strong>Lakshmi Rao</strong> &middot; 523230 &middot; AM &amp; PM 1 L</footer>
+          </article>
+          <article class="review-card">
+            <span class="stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            <blockquote>"Trusting a real family—Aunty, Uncle &amp; Brother—beats any packet milk. Always on time at our gate, flat ₹80 per litre."</blockquote>
+            <footer><strong>Suresh Reddy</strong> &middot; 523230 &middot; Morning 750 ml</footer>
+          </article>
+          <article class="review-card">
+            <span class="stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            <blockquote>"Simple, honest, and zero water mixing. Love that we can order a small 250 ml bottle whenever we need extra in the evening."</blockquote>
+            <footer><strong>Kavitha Devi</strong> &middot; 523230 &middot; Daily 500 ml</footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Concise FAQ -->
+    <section class="section faq-section" id="faq">
+      <div class="container faq-layout">
+        <div>
+          <span class="eyebrow">Quick Answers</span>
+          <h2>Simple questions</h2>
+        </div>
+        <div class="accordion" id="faqAccordion">
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false">
+              <span>Which pincode do you deliver to?</span>
+              <span class="acc-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="accordion-panel">
+              <p>We currently supply <strong>exclusively inside pincode 523230</strong> so our family can bring freshly milked buffalo milk directly to every customer house without delays or cold storage.</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false">
+              <span>What are your delivery times &amp; prices?</span>
+              <span class="acc-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="accordion-panel">
+              <p>We deliver twice daily: <strong>Morning (5:30 – 7:30 AM)</strong> and <strong>Evening (5:30 – 7:30 PM)</strong>. Flat price is <strong>₹80 / litre</strong>: 250 ml is ₹20, 500 ml is ₹40, 750 ml is ₹60, and 1 Litre is ₹80. Daily or weekly plans save 15%.</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false">
+              <span>How do bottle returns &amp; payment work?</span>
+              <span class="acc-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="accordion-panel">
+              <p>Rinse empty bottles and swap them on our next morning or evening visit to waive the refundable <strong>₹30/bottle</strong> deposit. You can pay via Cash at doorstep, UPI, or demo Card. Free delivery starts from <strong>₹160 (2 L)</strong>; use <strong>FRESH15</strong> for 15% off.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Clean Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="#top" class="brand footer-brand-link">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 32 32" fill="none">
+            <path d="M12 4h8v3.5l2.8 4.4A6 6 0 0 1 23.7 15v10a4 4 0 0 1-4 4h-7.4a4 4 0 0 1-4-4V15a6 6 0 0 1 .9-3.1L12 7.5V4Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M11 4h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-wordmark">
+          <strong>DailyPure</strong>
+          <small>Buffalo Milk &middot; Only 523230</small>
+        </span>
+      </a>
+
+      <div class="footer-sizes">
+        <a href="#order" data-jump-size="fresh-milk-250ml">250 ml — ₹20</a>
+        <a href="#order" data-jump-size="fresh-milk-500ml">500 ml — ₹40</a>
+        <a href="#order" data-jump-size="fresh-milk-750ml">750 ml — ₹60</a>
+        <a href="#order" data-jump-size="fresh-milk-1l">1 Litre — ₹80</a>
+      </div>
+
+      <p class="footer-copy">&copy; <span id="currentYear">2026</span> DailyPure Family Dairy &middot; AM &amp; PM in 523230</p>
+    </div>
+  </footer>
+
+  <!-- Cart Slide-Out Drawer -->
+  <div class="drawer-backdrop hidden" id="cartBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping bag" aria-hidden="true">
+    <div class="drawer-head">
+      <div>
+        <h3>Your Milk Bag</h3>
+        <span class="drawer-subtitle" id="cartSubtitle">0 items</span>
+      </div>
+      <button type="button" class="close-btn" id="cartCloseBtn" aria-label="Close milk bag">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div class="shipping-meter" id="shippingMeter">
+      <p id="shippingMeterText">Add <strong>₹160</strong> more for free delivery</p>
+      <div class="meter-track"><div class="meter-fill" id="shippingMeterFill"></div></div>
+    </div>
+
+    <div class="cart-body" id="cartBody"></div>
+
+    <div class="cart-footer hidden" id="cartFooter">
+      <label class="return-toggle">
+        <input type="checkbox" id="returnBottlesCheckbox" checked />
+        <span>
+          <strong>Returning empty bottles</strong>
+          <small>Waives refundable deposit (₹30/bottle)</small>
+        </span>
+      </label>
+
+      <form class="promo-form" id="promoForm">
+        <label for="promoInput" class="sr-only">Promo code</label>
+        <input type="text" id="promoInput" placeholder="Promo (FRESH15 / MORNING50)" autocomplete="off" />
+        <button type="submit" class="btn btn-secondary btn-sm">Apply</button>
+      </form>
+      <p class="promo-status hidden" id="promoStatus" aria-live="polite"></p>
+
+      <div class="totals-list">
+        <div class="total-row"><span>Subtotal</span><span id="cartSubtotal">₹0</span></div>
+        <div class="total-row hidden" id="cartDiscountRow"><span>Promo Discount</span><span class="discount-val" id="cartDiscountVal">-₹0</span></div>
+        <div class="total-row hidden" id="cartDepositRow"><span>Refundable Bottle Deposit</span><span id="cartDepositVal">₹0</span></div>
+        <div class="total-row"><span>Doorstep Delivery (523230)</span><span id="cartDeliveryVal">Free</span></div>
+        <div class="total-row grand"><strong>Total</strong><strong id="cartTotal">₹0</strong></div>
+      </div>
+
+      <button type="button" class="btn btn-primary btn-block btn-lg" id="proceedCheckoutBtn">
+        Proceed to Checkout
+      </button>
+    </div>
+  </aside>
+
+  <!-- Checkout Modal -->
+  <div class="modal-backdrop hidden" id="checkoutBackdrop" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+    <div class="modal-card checkout-card">
+      <button type="button" class="close-btn modal-close" id="checkoutCloseBtn" aria-label="Close checkout">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+
+      <div id="checkoutFormView">
+        <div class="checkout-head">
+          <span class="eyebrow">Direct Family Delivery &middot; 523230 Only</span>
+          <h2 id="checkoutTitle">Complete your milk order</h2>
+        </div>
+
+        <form id="checkoutForm" class="checkout-layout" novalidate>
+          <div class="checkout-fields">
+            <fieldset class="field-group">
+              <legend>1. House Details (523230)</legend>
+              <div class="form-row-2">
+                <label class="field"><span>Full Name *</span><input type="text" id="coName" required placeholder="Your Name" autocomplete="name" /></label>
+                <label class="field"><span>Phone Number *</span><input type="tel" id="coPhone" required placeholder="+91 98765 43210" autocomplete="tel" /></label>
+              </div>
+              <label class="field"><span>House No. &amp; Street *</span><input type="text" id="coAddress" required placeholder="House 14, Near Main Road" autocomplete="street-address" /></label>
+              <div class="form-row-2">
+                <label class="field"><span>Colony / Village *</span><input type="text" id="coCity" required placeholder="Your Area in 523230" autocomplete="address-level2" /></label>
+                <label class="field"><span>Pincode (523230 only) *</span><input type="text" id="coZip" required inputmode="numeric" maxlength="6" value="523230" autocomplete="postal-code" /></label>
+              </div>
+              <label class="field"><span>Gate Note (Optional)</span><input type="text" id="coNote" placeholder="Ring bell / leave vessel near door" /></label>
+            </fieldset>
+
+            <fieldset class="field-group">
+              <legend>2. Delivery Slot</legend>
+              <div class="co-radio-grid tri">
+                <label class="co-radio"><input type="radio" name="coSlot" value="Morning (5:30 – 7:30 AM)" checked /><span><strong>Morning</strong><small>5:30 – 7:30 AM</small></span></label>
+                <label class="co-radio"><input type="radio" name="coSlot" value="Evening (5:30 – 7:30 PM)" /><span><strong>Evening</strong><small>5:30 – 7:30 PM</small></span></label>
+                <label class="co-radio"><input type="radio" name="coSlot" value="Morning & Evening (AM + PM)" /><span><strong>Both</strong><small>Twice daily</small></span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="field-group">
+              <legend>3. Payment Method</legend>
+              <div class="co-radio-grid tri">
+                <label class="co-radio"><input type="radio" name="coPay" value="Cash on Delivery" checked /><span><strong>Cash</strong><small>Pay Brother</small></span></label>
+                <label class="co-radio"><input type="radio" name="coPay" value="UPI / Instant" /><span><strong>UPI</strong><small>Instant demo</small></span></label>
+                <label class="co-radio"><input type="radio" name="coPay" value="Card" /><span><strong>Card</strong><small>Demo only</small></span></label>
+              </div>
+              <div class="demo-card-box hidden" id="cardFieldsBox">
+                <label class="field"><span>Card Number (Demo)</span><input type="text" id="coCard" inputmode="numeric" maxlength="19" placeholder="4242 4242 4242 4242" /></label>
+              </div>
+            </fieldset>
+            <p class="form-error hidden" id="checkoutError" aria-live="polite"></p>
+          </div>
+
+          <aside class="checkout-summary">
+            <h3>Order Summary</h3>
+            <div id="coSummaryItems" class="co-summary-items"></div>
+            <div class="co-summary-totals" id="coSummaryTotals"></div>
+            <button type="submit" class="btn btn-primary btn-block btn-lg">Place Family Order</button>
+            <p class="fine-print">Exclusively for pincode 523230 &middot; Demo checkout.</p>
+          </aside>
+        </form>
+      </div>
+
+      <div id="checkoutConfirmView" class="hidden confirm-view">
+        <div class="confirm-icon" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+        </div>
+        <span class="eyebrow">Order Confirmed &middot; 523230</span>
+        <h2>Our family will bring it fresh!</h2>
+        <p class="confirm-sub" id="confirmSubtext"></p>
+        <div class="receipt-card" id="receiptCard"></div>
+        <div class="confirm-actions">
+          <button type="button" class="btn btn-secondary" id="printReceiptBtn">Print Slip</button>
+          <button type="button" class="btn btn-primary" id="continueShoppingBtn">Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order History Modal -->
+  <div class="modal-backdrop hidden" id="ordersBackdrop" role="dialog" aria-modal="true" aria-labelledby="ordersTitle">
+    <div class="modal-card orders-card">
+      <button type="button" class="close-btn modal-close" id="ordersCloseBtn" aria-label="Close order history">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+      <div class="checkout-head">
+        <span class="eyebrow">Saved Locally</span>
+        <h2 id="ordersTitle">Past Orders</h2>
+      </div>
+      <div id="ordersList" class="orders-list"></div>
+    </div>
+  </div>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>
