@@ -1,0 +1,10 @@
+{
+  "name": "DailyPure — Family Buffalo Milk (523230)",
+  "short_name": "DailyPure",
+  "description": "Fresh buffalo milk delivered morning and evening exclusively in pincode 523230 at ₹80 per litre.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#faf7f2",
+  "theme_color": "#1e3d2d",
+  "lang": "en-IN"
+}

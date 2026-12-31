@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dailypure-milk-523230.vercel.app/sitemap.xml
