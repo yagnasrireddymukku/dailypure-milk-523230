@@ -6,17 +6,11 @@
 (() => {
   'use strict';
 
-  const STORAGE_KEY = 'dailypure_523230_v1';
+  const STORAGE_KEY = 'dailypure_523230_v2_no_offers';
   const SERVICE_PINCODE = '523230';
   const FREE_DELIVERY_THRESHOLD = 160; // 2 L+
   const DELIVERY_FEE = 20;
   const BOTTLE_DEPOSIT = 30;
-  const SUB_DISCOUNT = 0.15;
-
-  const PROMO_CODES = {
-    FRESH15: { type: 'percent', value: 0.15, label: '15% off your order' },
-    MORNING50: { type: 'fixed', value: 50, minSubtotal: 250, label: '₹50 off orders over ₹250' }
-  };
 
   // Only pure fresh buffalo milk — flat ₹80 / litre
   const PRODUCTS = [
@@ -71,7 +65,7 @@
   ];
 
   // App State
-  const defaultState = { cart: [], returnBottles: true, promoCode: '', orders: [] };
+  const defaultState = { cart: [], returnBottles: true, orders: [] };
   let state = loadState();
 
   // Interactive Bottle Studio state
@@ -104,7 +98,6 @@
       return {
         cart: Array.isArray(parsed.cart) ? parsed.cart : [],
         returnBottles: typeof parsed.returnBottles === 'boolean' ? parsed.returnBottles : true,
-        promoCode: typeof parsed.promoCode === 'string' ? parsed.promoCode : '',
         orders: Array.isArray(parsed.orders) ? parsed.orders : []
       };
     } catch {
@@ -135,9 +128,8 @@
      -------------------------------------------------------------------------- */
   function renderStudio(animateCap = false) {
     const p = getProduct(selectedId) || PRODUCTS[3];
-    const unit = selectedMode === 'sub' ? p.price * (1 - SUB_DISCOUNT) : p.price;
     const totalBottles = selectedQty * selectedShiftMult;
-    const total = unit * totalBottles;
+    const total = p.price * totalBottles;
 
     const levelGroup = $('#milkLevelGroup');
     if (levelGroup) levelGroup.style.transform = `translateY(${p.fillTranslateY}px)`;
@@ -168,7 +160,7 @@
       btn.classList.toggle('active', active);
       btn.setAttribute('aria-checked', String(active));
       const base = Number(btn.querySelector('.tile-price').dataset.base);
-      btn.querySelector('.tile-price').textContent = money(selectedMode === 'sub' ? base * (1 - SUB_DISCOUNT) : base);
+      btn.querySelector('.tile-price').textContent = money(base);
     });
 
     $$('#shiftGrid .shift-pill').forEach((pill) => {
@@ -185,7 +177,7 @@
 
     $('#pourQtyVal').textContent = selectedQty;
     $('#pourTotalPrice').textContent = money(total);
-    const rateLabel = selectedMode === 'sub' ? `₹68 / L · ${selectedCadence} (-15%)` : '₹80 / litre';
+    const rateLabel = selectedMode === 'sub' ? `₹80 / litre · ${selectedCadence}` : '₹80 / litre';
     $('#pourPriceHint').textContent = selectedShiftMult === 2
       ? `${rateLabel} · ${selectedQty} AM + ${selectedQty} PM`
       : `${rateLabel} · ${selectedShift} drop`;
@@ -212,24 +204,15 @@
     let totalBottles = 0;
 
     state.cart.forEach((item) => {
-      const unit = item.mode === 'sub' ? item.basePrice * (1 - SUB_DISCOUNT) : item.basePrice;
-      subtotal += unit * item.qty;
+      subtotal += item.basePrice * item.qty;
       totalBottles += item.qty;
     });
 
-    let discount = 0;
-    if (state.promoCode && PROMO_CODES[state.promoCode]) {
-      const promo = PROMO_CODES[state.promoCode];
-      if (promo.type === 'percent') discount = subtotal * promo.value;
-      else if (promo.type === 'fixed' && subtotal >= (promo.minSubtotal || 0)) discount = promo.value;
-    }
-
-    const discountedSub = Math.max(0, subtotal - discount);
     const deposit = state.returnBottles ? 0 : totalBottles * BOTTLE_DEPOSIT;
-    const delivery = state.cart.length === 0 ? 0 : discountedSub >= FREE_DELIVERY_THRESHOLD ? 0 : DELIVERY_FEE;
-    const total = discountedSub + deposit + delivery;
+    const delivery = state.cart.length === 0 ? 0 : subtotal >= FREE_DELIVERY_THRESHOLD ? 0 : DELIVERY_FEE;
+    const total = subtotal + deposit + delivery;
 
-    return { subtotal, discount, discountedSub, deposit, delivery, total, totalBottles };
+    return { subtotal, deposit, delivery, total, totalBottles };
   }
 
   const cartItemCount = () => state.cart.reduce((s, i) => s + i.qty, 0);
@@ -292,8 +275,8 @@
     }
 
     const totals = computeCartTotals();
-    const remain = Math.max(0, FREE_DELIVERY_THRESHOLD - totals.discountedSub);
-    $('#shippingMeterFill').style.width = `${Math.min(100, (totals.discountedSub / FREE_DELIVERY_THRESHOLD) * 100)}%`;
+    const remain = Math.max(0, FREE_DELIVERY_THRESHOLD - totals.subtotal);
+    $('#shippingMeterFill').style.width = `${Math.min(100, (totals.subtotal / FREE_DELIVERY_THRESHOLD) * 100)}%`;
     $('#shippingMeterText').innerHTML = count === 0
       ? `Free delivery in 523230 from <strong>${money(FREE_DELIVERY_THRESHOLD)}</strong> (2 L)`
       : remain > 0
@@ -320,7 +303,6 @@
     footer.classList.remove('hidden');
     body.innerHTML = state.cart.map((item) => {
       const p = getProduct(item.productId);
-      const unitPrice = item.mode === 'sub' ? item.basePrice * (1 - SUB_DISCOUNT) : item.basePrice;
       return `
         <div class="cart-item">
           <img src="${p ? p.image : 'assets/milk-whole.jpg'}" alt="${p ? p.name : 'Buffalo Milk'}" width="68" height="68" />
@@ -336,10 +318,10 @@
                 <span>${item.qty}</span>
                 <button type="button" data-cart-inc="${item.key}" aria-label="Increase">+</button>
               </div>
-              <strong>${money(unitPrice * item.qty)}</strong>
+              <strong>${money(item.basePrice * item.qty)}</strong>
             </div>
             <button type="button" class="mode-switch-link" data-mode-toggle="${item.key}">
-              ${item.mode === 'sub' ? 'Plan (-15%) · Switch to one-time' : 'Switch to Plan & Save 15%'}
+              ${item.mode === 'sub' ? 'Repeat Delivery · Switch to one-time' : 'Switch to Daily Repeat'}
             </button>
           </div>
         </div>
@@ -348,8 +330,6 @@
 
     $('#returnBottlesCheckbox').checked = state.returnBottles;
     $('#cartSubtotal').textContent = money(totals.subtotal);
-    $('#cartDiscountRow').classList.toggle('hidden', totals.discount <= 0);
-    $('#cartDiscountVal').textContent = `-${money(totals.discount)}`;
     $('#cartDepositRow').classList.toggle('hidden', totals.deposit <= 0);
     $('#cartDepositVal').textContent = money(totals.deposit);
     $('#cartDeliveryVal').textContent = totals.delivery === 0 ? 'Free' : money(totals.delivery);
@@ -397,12 +377,10 @@
     const totals = computeCartTotals();
     $('#coSummaryItems').innerHTML = state.cart.map((i) => {
       const p = getProduct(i.productId);
-      const unit = i.mode === 'sub' ? i.basePrice * (1 - SUB_DISCOUNT) : i.basePrice;
-      return `<div class="co-line"><span>${i.qty}&times; ${p ? p.short : i.productId} (${i.meta || 'Morning'})</span><strong>${money(unit * i.qty)}</strong></div>`;
+      return `<div class="co-line"><span>${i.qty}&times; ${p ? p.short : i.productId} (${i.meta || 'Morning'})</span><strong>${money(i.basePrice * i.qty)}</strong></div>`;
     }).join('');
     $('#coSummaryTotals').innerHTML = `
       <div class="total-row"><span>Subtotal</span><span>${money(totals.subtotal)}</span></div>
-      ${totals.discount > 0 ? `<div class="total-row"><span>Discount (${state.promoCode})</span><span class="discount-val">-${money(totals.discount)}</span></div>` : ''}
       ${totals.deposit > 0 ? `<div class="total-row"><span>Bottle Deposit</span><span>${money(totals.deposit)}</span></div>` : ''}
       <div class="total-row"><span>Delivery (523230)</span><span>${totals.delivery === 0 ? 'Free' : money(totals.delivery)}</span></div>
       <div class="total-row grand"><strong>Total Due</strong><strong>${money(totals.total)}</strong></div>
@@ -517,7 +495,6 @@
 
     state.orders.unshift(record);
     state.cart = [];
-    state.promoCode = '';
     saveState();
     updateCartUI();
 
@@ -613,24 +590,6 @@
       state.returnBottles = e.target.checked;
       saveState();
       updateCartUI();
-    });
-
-    $('#promoForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const code = $('#promoInput').value.trim().toUpperCase();
-      const status = $('#promoStatus');
-      status.classList.remove('hidden', 'ok', 'err');
-      if (!code) { state.promoCode = ''; saveState(); updateCartUI(); status.classList.add('hidden'); return; }
-      const rule = PROMO_CODES[code];
-      if (!rule) { status.textContent = 'Invalid code. Try FRESH15 or MORNING50.'; status.classList.add('err'); return; }
-      const totals = computeCartTotals();
-      if (rule.minSubtotal && totals.subtotal < rule.minSubtotal) { status.textContent = `Add ${money(rule.minSubtotal - totals.subtotal)} more for ${code}.`; status.classList.add('err'); return; }
-      state.promoCode = code;
-      saveState();
-      updateCartUI();
-      status.textContent = `Applied ${code}: ${rule.label}`;
-      status.classList.add('ok');
-      showToast(`Promo ${code} applied!`, 'success');
     });
 
     $('#ordersOpenBtn').addEventListener('click', openOrders);
